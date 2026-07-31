@@ -1,0 +1,37 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ event.title }}</h1>
+    <p><strong>📅 Date:</strong> {{ event.date|date:"M d, Y H:i" }}</p>
+    <p><strong>📍 Location:</strong> {{ event.location }}</p>
+    <p><strong>💰 Price:</strong> ${{ event.price }}</p>
+    <p><strong>🎯 Available Spots:</strong> {{ event.available_spots }}/{{ event.capacity }}</p>
+    <p><strong>📝 Description:</strong></p>
+    <p style="margin-top: 10px;">{{ event.description }}</p>
+
+    <div style="margin-top: 20px;">
+        {% if user.is_authenticated %}
+            {% if is_registered %}
+                <div class="card" style="background: #d4edda;">
+                    ✅ You are registered for this event!
+                    <a href="{% url 'cancel_registration' event.id %}" class="btn btn-danger" 
+                       style="margin-left: 10px;" 
+                       onclick="return confirm('Are you sure you want to cancel?')">
+                        Cancel Registration
+                    </a>
+                </div>
+            {% else %}
+                {% if event.available_spots > 0 %}
+                    <a href="{% url 'register_event' event.id %}" class="btn btn-success">Register Now</a>
+                {% else %}
+                    <p style="color: red;">⚠️ This event is fully booked!</p>
+                {% endif %}
+            {% endif %}
+        {% else %}
+            <p>Please <a href="{% url 'login' %}">login</a> to register for this event.</p>
+        {% endif %}
+    </div>
+    <a href="{% url 'event_list' %}" class="btn" style="margin-top: 10px;">← Back to Events</a>
+</div>
+{% endblock %}

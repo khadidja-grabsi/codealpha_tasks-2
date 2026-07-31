@@ -1,0 +1,26 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+<h1>My Registrations</h1>
+
+{% if registrations %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        {% for registration in registrations %}
+            <div class="card">
+                <h3>{{ registration.event.title }}</h3>
+                <p><strong>📅</strong> {{ registration.event.date|date:"M d, Y H:i" }}</p>
+                <p><strong>📍</strong> {{ registration.event.location }}</p>
+                <p><strong>Status:</strong> 
+                    <span style="color: green;">{{ registration.status }}</span>
+                </p>
+                <a href="{% url 'event_detail' registration.event.id %}" class="btn">View Event</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <p>You haven't registered for any events yet.</p>
+        <a href="{% url 'event_list' %}" class="btn" style="margin-top: 10px;">Browse Events</a>
+    </div>
+{% endif %}
+{% endblock %}
